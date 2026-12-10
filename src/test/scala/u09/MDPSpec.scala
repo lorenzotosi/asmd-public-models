@@ -1,4 +1,4 @@
-package u09
+package scala.u09
 
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers.*

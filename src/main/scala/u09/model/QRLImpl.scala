@@ -55,9 +55,13 @@ trait QRLImpl extends QRL:
     reset: () => Unit = () => ()) extends LearningProcess:
 
     override def updateQ(s: State, qf: Q): (State, Q) =
+      //pick action
       val a = qf.epsPolicy(epsilon)(s)
+      // asks the world what happens
       val (r, s2) = system.environment(s, a)
+      // update the formula
       val vr = (1 - alpha) * qf(s, a) + alpha * (r + gamma * qf.vFunction(s2))
+      // store the new values
       val qf2 = qf.update(s, a, vr)
       (s2, qf2)
 
